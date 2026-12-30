@@ -37,6 +37,18 @@ test('output can only be called once, across the ESM and CommonJS entries', () =
   assert.match(r.stderr, /output\(\) already called/);
 });
 
+test('a call that throws before writing leaves output() usable', () => {
+  const r = run(`
+    try { sdk.output(Buffer.from('x'), { status: 200 }); } catch (e) { console.error(e.message); }
+    try { sdk.output({ n: 1n }); } catch (e) { console.error(e.message); }
+    sdk.output('ok');
+  `);
+  assert.equal(r.status, 0);
+  assert.equal(r.stdout, 'ok\n');
+  assert.match(r.stderr, /cannot take a Buffer body/);
+  assert.match(r.stderr, /BigInt/);
+});
+
 test('output with status or headers writes the response envelope', () => {
   const r = run(`sdk.output({ error: 'bad signature' }, { status: 400, headers: { 'x-reason': 'sig' } })`);
   assert.deepEqual(JSON.parse(r.stdout), {

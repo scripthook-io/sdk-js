@@ -121,8 +121,14 @@ function output(value, opts) {
   if (outputCalled) {
     throw new Error('scripthook: output() already called');
   }
+  // Build everything first: a call that throws here (a Buffer with opts, a
+  // value JSON.stringify rejects) hasn't used up the one output.
+  const data = serializeOutput(value, opts);
   outputCalled = true;
+  writeStdout(data);
+}
 
+function serializeOutput(value, opts) {
   if (opts && (opts.status !== undefined || opts.headers !== undefined)) {
     if (Buffer.isBuffer(value)) {
       throw new Error('scripthook: output() with status/headers cannot take a Buffer body');
@@ -134,24 +140,12 @@ function output(value, opts) {
         body: value === undefined ? null : value,
       },
     };
-    writeStdout(JSON.stringify(envelope) + '\n');
-    return;
+    return JSON.stringify(envelope) + '\n';
   }
-
-  if (Buffer.isBuffer(value)) {
-    writeStdout(value);
-    return;
-  }
-
-  let data;
-  if (typeof value === 'string') {
-    data = value;
-  } else {
-    data = JSON.stringify(value);
-    if (data === undefined) data = 'null';
-  }
-  if (!data.endsWith('\n')) data += '\n';
-  writeStdout(data);
+  if (Buffer.isBuffer(value)) return value;
+  let data = typeof value === 'string' ? value : JSON.stringify(value);
+  if (data === undefined) data = 'null';
+  return data.endsWith('\n') ? data : data + '\n';
 }
 
 /**
