@@ -1,7 +1,9 @@
-# Publishes to npm when a GitHub release is published. Trusted publishing: npm
-# accepts this workflow in this repo through OIDC, so no token is stored
-# anywhere, and npm adds a provenance statement on its own. The job runs in the
-# `release` environment, which waits for a maintainer's approval.
+# Stages a new npm version when a GitHub release is published. Trusted
+# publishing: npm accepts this workflow in this repo through OIDC, so no token is
+# stored anywhere, and npm adds a provenance statement on its own. The publisher
+# is stage-only, so the version goes live only when a maintainer approves it on
+# npmjs.com (Staged Packages) with 2FA. The job also runs in the `release`
+# environment, which waits for a maintainer's approval first.
 name: publish
 on:
   release:
@@ -28,7 +30,7 @@ jobs:
             echo "The release tag is $GITHUB_REF_NAME but package.json says $version." >&2
             exit 1
           fi
-      # Trusted publishing needs npm 11.5.1 or newer.
+      # Staged publishing needs npm 11.15.0 or newer.
       - run: npm install -g npm@latest
       - run: node --test test/*.test.mjs
-      - run: npm publish
+      - run: npm stage publish
