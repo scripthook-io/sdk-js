@@ -1,0 +1,49 @@
+{
+  "name": "@scripthook/sdk",
+  "version": "0.1.0",
+  "description": "The optional ScriptHook helper for JavaScript and TypeScript functions: input on stdin, output on stdout, logs on stderr.",
+  "keywords": [
+    "scripthook",
+    "webhook",
+    "webhooks",
+    "cron",
+    "serverless",
+    "functions",
+    "stdin",
+    "stdout"
+  ],
+  "homepage": "https://docs.scripthook.io/languages/javascript",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scripthook-io/sdk-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/scripthook-io/sdk-js/issues"
+  },
+  "license": "MIT",
+  "author": "ScriptHook <support@scripthook.io>",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "require": "./index.cjs"
+    }
+  },
+  "files": [
+    "index.cjs",
+    "index.mjs",
+    "index.d.ts"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
