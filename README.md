@@ -26,8 +26,9 @@ echo '{"n": 21}' | node index.js
 
 ## Install
 
-On ScriptHook there's nothing to install: every build gets this package from the platform. Install
-it locally for editor types, or to run a function on your own machine:
+On ScriptHook there's nothing to install: the build adds this package from your import, like any
+dependency. Install it
+locally for editor types, or to run a function on your own machine:
 
 ```bash
 npm install @scripthook/sdk
